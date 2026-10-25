@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>不點會後悔 // 個人作品集</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@700;900&family=Plus+Jakarta+Sans:wght@900&family=Noto+Sans+TC:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #fdf2f8; /* 柔和粉奶色背景 */
+            --card-bg: #ffffff;
+            --text-main: #0a0a0a;
+            --casetify-pink: #f472b6; /* 潮牌粉紅 */
+            --casetify-soft-pink: #fce7f3; /* 嫩粉紅 */
+            --border-black: #0a0a0a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* CASETiFY 粉色點陣底紋 */
+            background-image: radial-gradient(#f472b6 1.2px, transparent 1.2px);
+            background-size: 20px 20px;
+        }
+
+        /* Header / Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            background: #ffffff;
+            border-bottom: 3.5px solid var(--border-black);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* 😜 可愛賤萌放大版雙貼紙 Logo */
+        .casetify-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-sticker-1 {
+            background: var(--border-black);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 1.85rem;
+            padding: 10px 24px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 5px 5px 0px var(--casetify-pink);
+            transform: rotate(-2deg);
+            transition: all 0.2s ease;
+        }
+
+        .logo-sticker-2 {
+            background: var(--casetify-soft-pink);
+            color: var(--border-black);
+            font-weight: 900;
+            font-size: 1.85rem;
+            padding: 10px 24px;
+            border-radius: 10px;
+            border: 3.5px solid var(--border-black);
+            box-shadow: 5px 5px 0px var(--border-black);
+            transform: rotate(2deg);
+            transition: all 0.2s ease;
+        }
+
+        .casetify-logo:hover .logo-sticker-1 {
+            transform: rotate(0deg) scale(1.05);
+            background: var(--casetify-pink);
+            color: #ffffff;
+            box-shadow: 6px 6px 0px var(--border-black);
+        }
+
+        .casetify-logo:hover .logo-sticker-2 {
+            transform: rotate(0deg) scale(1.05);
+            background: #ffffff;
+            box-shadow: 6px 6px 0px var(--casetify-pink);
+        }
+
+        .barcode-badge {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            font-weight: 900;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: #ffffff;
+            color: var(--border-black);
+            border: 3px solid var(--border-black);
+            box-shadow: 4px 4px 0px var(--border-black);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Hero Banner 區塊 */
+        .hero-banner-container {
+            padding: 2.5rem 8% 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-banner {
+            position: relative;
+            background-color: #ffffff;
+            border-radius: 24px;
+            border: 3.5px solid var(--border-black);
+            box-shadow: 8px 8px 0px var(--border-black);
+            padding: 4rem 3.5rem;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            min-height: 540px; /* 大面積高度 */
+        }
+
+        /* 右側 85% 超大面積視覺圖片區 */
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 85%; /* 放大至 85% */
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1400&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center right;
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 15%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,1) 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 15%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,1) 100%);
+            z-index: 1;
+            opacity: 0.95;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.85); /* 輕微霧面確保文字極度清晰 */
+            padding: 2rem;
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px solid rgba(10, 10, 10, 0.1);
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: var(--border-black);
+            background: var(--casetify-soft-pink);
+            padding: 6px 16px;
+            border-radius: 6px;
+            margin-bottom: 1.2rem;
+            border: 2.5px solid var(--border-black);
+            box-shadow: 3px 3px 0px var(--border-black);
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: var(--border-black);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            text-shadow: 3px 3px 0px var(--casetify-pink);
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: #111827;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--border-black);
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 900;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 4px 4px 0px var(--casetify-pink);
+            border: 2.5px solid var(--border-black);
+        }
+
+        .btn-primary:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0px var(--casetify-pink);
+            background: var(--casetify-pink);
+            color: #ffffff;
+        }
+
+        /* 嫩粉紅背景 + 黑邊按鈕 (無黃色) */
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--casetify-soft-pink);
+            color: var(--border-black);
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: 900;
+            text-decoration: none;
+            border: 2.5px solid var(--border-black);
+            box-shadow: 3px 3px 0px var(--border-black);
+        }
+
+        /* 分類標籤按鈕 */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 2.5rem 0 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #ffffff;
+            border: 2.5px solid var(--border-black);
+            color: var(--border-black);
+            padding: 8px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 900;
+            transition: all 0.2s ease;
+            box-shadow: 3px 3px 0px var(--border-black);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--border-black);
+            color: var(--casetify-pink);
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px var(--casetify-pink);
+        }
+
+        /* 極簡作品卡片 */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            padding: 1.5rem 8% 5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 3px solid var(--border-black);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+            box-shadow: 6px 6px 0px var(--border-black);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0px var(--casetify-pink);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--casetify-soft-pink);
+            color: var(--border-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            border: 2.5px solid var(--border-black);
+        }
+
+        .card-category {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            font-weight: 900;
+            color: var(--border-black);
+            background: var(--casetify-soft-pink);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 2px solid var(--border-black);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .card-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background: #ffffff;
+            color: var(--border-black);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 900;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            border: 2.5px solid var(--border-black);
+            box-shadow: 3px 3px 0px var(--border-black);
+        }
+
+        .card-link:hover {
+            background: var(--border-black);
+            color: var(--casetify-pink);
+            box-shadow: 4px 4px 0px var(--casetify-pink);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 3.5px solid var(--border-black);
+            background: #ffffff;
+            color: var(--border-black);
+            font-size: 0.95rem;
+            font-weight: 900;
+            font-family: 'Fira Code', monospace;
+        }
+
+        @media (max-width: 900px) {
+            .hero-banner { padding: 2.5rem 1.5rem; min-height: 480px; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-banner::after { width: 100%; opacity: 0.25; }
+            .logo-sticker-1, .logo-sticker-2 { font-size: 1.3rem; padding: 6px 16px; }
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- 😜 放大版可愛賤萌 Logo (無不當圖示) -->
+        <a href="#" class="casetify-logo">
+            <div class="logo-sticker-1">
+                <i class="fa-solid fa-hand-pointer"></i> 點我啊
+            </div>
+            <div class="logo-sticker-2">
+                不點會後悔 😜
+            </div>
+        </a>
+
+        <div class="barcode-badge">
+            <i class="fa-solid fa-sparkles"></i> 點擊率 100% // CLICK-ME
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Banner 區塊 (85% 大面積圖示 + 540px 最小高度) -->
+        <section class="hero-banner-container">
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <div class="hero-tag">
+                        <i class="fa-solid fa-fire"></i> LIMITED EDITION // DON'T MISS OUT
+                    </div>
+                    <h1>不點會後悔</h1>
+                    <!-- 說明文字 -->
+                    <p>裡面藏著捷運行控中心、今天吃甚麼輪盤、極速打字遊戲與手搖店經營模擬器。勸你最好每個都點點看，不然真的會後悔！</p>
+                    
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn-primary">
+                            <span>手賤點點看 👆</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <div class="btn-secondary">
+                            <i class="fa-solid fa-cube"></i> 5 個熱門專案
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分類標籤 -->
+        <section id="projects">
+            <div class="filter-container">
+                <button class="filter-btn active" onclick="filterProjects('all')">ALL (5)</button>
+                <button class="filter-btn" onclick="filterProjects('tool')">實用工具</button>
+                <button class="filter-btn" onclick="filterProjects('game')">趣味遊戲</button>
+                <button class="filter-btn" onclick="filterProjects('web')">網頁設計</button>
+            </div>
+        </section>
+
+        <!-- 極簡作品卡片 (純標題 + ICON + 分類標籤 + 直達連結，無描述文字) -->
+        <section class="portfolio-grid">
+
+            <!-- 專案 1 -->
+            <div class="card" data-category="tool">
+                <div>
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fa-solid fa-train-subway"></i></div>
+                        <span class="card-category">SYSTEM</span>
+                    </div>
+                    <h3>台北捷運中央行控中心</h3>
+                </div>
+                <a href="https://114114113.github.io/metro/" target="_blank" class="card-link">
+                    <span>點進去看看 🚀</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- 專案 2 -->
+            <div class="card" data-category="tool">
+                <div>
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fa-solid fa-utensils"></i></div>
+                        <span class="card-category">FOOD TOOL</span>
+                    </div>
+                    <h3>今天吃甚麼？命運輪盤 v3.0</h3>
+                </div>
+                <a href="https://114114113.github.io/what-can-eat/" target="_blank" class="card-link">
+                    <span>轉一下命運輪盤 🎰</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- 專案 3 -->
+            <div class="card" data-category="game">
+                <div>
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fa-solid fa-gamepad"></i></div>
+                        <span class="card-category">ARCADE</span>
+                    </div>
+                    <h3>鍵字風暴 KeyStorm</h3>
+                </div>
+                <a href="https://114114113.github.io/keystorm/" target="_blank" class="card-link">
+                    <span>挑戰極速手速 🎮</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- 專案 4 -->
+            <div class="card" data-category="game">
+                <div>
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                        <span class="card-category">SIMULATION</span>
+                    </div>
+                    <h3>寶島手搖調飲店</h3>
+                </div>
+                <a href="https://114114113.github.io/drink/" target="_blank" class="card-link">
+                    <span>來體驗開飲料店 🧋</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- 專案 5 -->
+            <div class="card" data-category="web">
+                <div>
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <span class="card-category">OFFICIAL</span>
+                    </div>
+                    <h3>慈濟大學 經營管理學系</h3>
+                </div>
+                <a href="https://114114113.github.io/tcu/" target="_blank" class="card-link">
+                    <span>參觀學系網站 🏫</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 CASETiFY PINK EDITION // CLICK OR REGRET</p>
+    </footer>
+
+    <script>
+        // 分類篩選邏輯
+        function filterProjects(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
