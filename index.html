@@ -48,7 +48,7 @@
             z-index: 100;
         }
 
-        /* 😜 可愛賤萌放大版雙貼紙 Logo */
+        /* 🌸 大標貼紙 Logo */
         .casetify-logo {
             display: flex;
             align-items: center;
@@ -60,9 +60,9 @@
             background: var(--border-black);
             color: #ffffff;
             font-weight: 900;
-            font-size: 1.85rem;
-            padding: 10px 24px;
-            border-radius: 10px;
+            font-size: 1.65rem;
+            padding: 8px 22px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -75,9 +75,9 @@
             background: var(--casetify-soft-pink);
             color: var(--border-black);
             font-weight: 900;
-            font-size: 1.85rem;
-            padding: 10px 24px;
-            border-radius: 10px;
+            font-size: 1.65rem;
+            padding: 8px 22px;
+            border-radius: 8px;
             border: 3.5px solid var(--border-black);
             box-shadow: 5px 5px 0px var(--border-black);
             transform: rotate(2deg);
@@ -129,36 +129,30 @@
             overflow: hidden;
             display: flex;
             align-items: center;
-            min-height: 540px; /* 大面積高度 */
+            min-height: 540px;
         }
 
-        /* 右側 85% 超大面積視覺圖片區 */
+        /* 右側 85% 超大面積圖片 */
         .hero-banner::after {
             content: '';
             position: absolute;
             top: 0;
             right: 0;
-            width: 85%; /* 放大至 85% */
+            width: 85%;
             height: 100%;
-            background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1400&auto=format&fit=crop');
+            background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1200&auto=format&fit=crop');
             background-size: cover;
             background-position: center right;
-            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 15%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,1) 100%);
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 15%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,1) 100%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 25%, rgba(0,0,0,1) 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 25%, rgba(0,0,0,1) 100%);
             z-index: 1;
-            opacity: 0.95;
+            opacity: 0.92;
         }
 
         .hero-content {
             position: relative;
             z-index: 2;
-            max-width: 600px;
-            background: rgba(255, 255, 255, 0.85); /* 輕微霧面確保文字極度清晰 */
-            padding: 2rem;
-            border-radius: 16px;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 2px solid rgba(10, 10, 10, 0.1);
+            max-width: 580px;
         }
 
         .hero-tag {
@@ -178,19 +172,19 @@
         }
 
         .hero-content h1 {
-            font-size: 3.8rem;
+            font-size: 3.5rem;
             font-weight: 900;
             color: var(--border-black);
             margin-bottom: 1rem;
-            line-height: 1.1;
+            line-height: 1.15;
             letter-spacing: -1px;
             text-shadow: 3px 3px 0px var(--casetify-pink);
         }
 
         .hero-content p {
             font-size: 1.15rem;
-            color: #111827;
-            font-weight: 800;
+            color: #374151;
+            font-weight: 700;
             margin-bottom: 2rem;
             line-height: 1.6;
         }
@@ -224,11 +218,10 @@
             color: #ffffff;
         }
 
-        /* 嫩粉紅背景 + 黑邊按鈕 (無黃色) */
         .btn-secondary {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             background: var(--casetify-soft-pink);
             color: var(--border-black);
             padding: 12px 22px;
@@ -331,7 +324,7 @@
             font-size: 1.25rem;
             font-weight: 900;
             color: var(--text-main);
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.2rem;
             line-height: 1.4;
         }
 
@@ -370,9 +363,9 @@
         }
 
         @media (max-width: 900px) {
-            .hero-banner { padding: 2.5rem 1.5rem; min-height: 480px; }
-            .hero-content h1 { font-size: 2.8rem; }
-            .hero-banner::after { width: 100%; opacity: 0.25; }
+            .hero-banner { padding: 3rem 2rem; min-height: 380px; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-banner::after { width: 100%; opacity: 0.22; }
             .logo-sticker-1, .logo-sticker-2 { font-size: 1.3rem; padding: 6px 16px; }
         }
 
@@ -384,7 +377,7 @@
 <body>
 
     <header>
-        <!-- 😜 放大版可愛賤萌 Logo (無不當圖示) -->
+        <!-- 🌸 大標貼紙 Logo -->
         <a href="#" class="casetify-logo">
             <div class="logo-sticker-1">
                 <i class="fa-solid fa-hand-pointer"></i> 點我啊
@@ -400,7 +393,7 @@
     </header>
 
     <main>
-        <!-- Hero Banner 區塊 (85% 大面積圖示 + 540px 最小高度) -->
+        <!-- Banner 區塊 -->
         <section class="hero-banner-container">
             <div class="hero-banner">
                 <div class="hero-content">
@@ -408,8 +401,7 @@
                         <i class="fa-solid fa-fire"></i> LIMITED EDITION // DON'T MISS OUT
                     </div>
                     <h1>不點會後悔</h1>
-                    <!-- 說明文字 -->
-                    <p>裡面藏著捷運行控中心、今天吃甚麼輪盤、極速打字遊戲與手搖店經營模擬器。勸你最好每個都點點看，不然真的會後悔！</p>
+                    <p>裡面藏著捷運行控中心、今天吃甚麼輪盤、腦力開發訓練、極速打字遊戲與手搖店模擬器。勸你最好每個都點點看，不然真的會後悔！</p>
                     
                     <div class="hero-actions">
                         <a href="#projects" class="btn-primary">
@@ -417,7 +409,7 @@
                             <i class="fa-solid fa-arrow-down"></i>
                         </a>
                         <div class="btn-secondary">
-                            <i class="fa-solid fa-cube"></i> 5 個熱門專案
+                            <i class="fa-solid fa-cube"></i> 6 個熱門專案
                         </div>
                     </div>
                 </div>
@@ -427,14 +419,14 @@
         <!-- 分類標籤 -->
         <section id="projects">
             <div class="filter-container">
-                <button class="filter-btn active" onclick="filterProjects('all')">ALL (5)</button>
+                <button class="filter-btn active" onclick="filterProjects('all')">全部作品 (6)</button>
                 <button class="filter-btn" onclick="filterProjects('tool')">實用工具</button>
                 <button class="filter-btn" onclick="filterProjects('game')">趣味遊戲</button>
                 <button class="filter-btn" onclick="filterProjects('web')">網頁設計</button>
             </div>
         </section>
 
-        <!-- 極簡作品卡片 (純標題 + ICON + 分類標籤 + 直達連結，無描述文字) -->
+        <!-- 極簡作品卡片 -->
         <section class="portfolio-grid">
 
             <!-- 專案 1 -->
@@ -467,7 +459,22 @@
                 </a>
             </div>
 
-            <!-- 專案 3 -->
+            <!-- 專案 3 (新加入的專案) -->
+            <div class="card" data-category="game">
+                <div>
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+                        <span class="card-category">BRAIN LAB</span>
+                    </div>
+                    <h3>大腦訓練腦力開發腦運動</h3>
+                </div>
+                <a href="https://114114113.github.io/brain-training/" target="_blank" class="card-link">
+                    <span>來測測腦力 🧠</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- 專案 4 -->
             <div class="card" data-category="game">
                 <div>
                     <div class="card-header">
@@ -482,7 +489,7 @@
                 </a>
             </div>
 
-            <!-- 專案 4 -->
+            <!-- 專案 5 -->
             <div class="card" data-category="game">
                 <div>
                     <div class="card-header">
@@ -497,7 +504,7 @@
                 </a>
             </div>
 
-            <!-- 專案 5 -->
+            <!-- 專案 6 -->
             <div class="card" data-category="web">
                 <div>
                     <div class="card-header">
